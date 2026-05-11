@@ -14,6 +14,49 @@ interface FormData {
     montantHT: string;
 }
 
+// Styles personnalisés pour react-select afin de gérer le mode sombre
+const customSelectStyles = {
+    control: (provided: any) => ({
+        ...provided,
+        backgroundColor: 'var(--bg)',
+        borderColor: 'var(--border)',
+        color: 'var(--text)',
+        '&:hover': {
+            borderColor: 'var(--border)', // Garde la couleur de la bordure cohérente au survol
+        },
+    }),
+    menu: (provided: any) => ({
+        ...provided,
+        backgroundColor: 'var(--bg-light)',
+        borderColor: 'var(--border)',
+        boxShadow: 'var(--shadow-md)',
+    }),
+    option: (provided: any, state: any) => ({
+        ...provided,
+        backgroundColor: state.isSelected
+            ? 'var(--accent)'
+            : state.isFocused
+                ? 'var(--accent-bg)'
+                : 'var(--bg)',
+        color: state.isSelected ? 'white' : 'var(--text)',
+        '&:active': {
+            backgroundColor: 'var(--accent)', // État actif
+        },
+    }),
+    singleValue: (provided: any) => ({
+        ...provided,
+        color: 'var(--text)',
+    }),
+    input: (provided: any) => ({
+        ...provided,
+        color: 'var(--text)',
+    }),
+    placeholder: (provided: any) => ({
+        ...provided,
+        color: 'var(--text-light)',
+    }),
+};
+
 export default function Calculator() {
     const [result, setResult] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -67,10 +110,7 @@ export default function Calculator() {
                                         inputId="vendeurCode"
                                         options={COUNTRY_OPTIONS}
                                         placeholder="Sélectionnez..."
-                                        classNames={{
-                                            control: () => 'form-input',
-                                            option: () => 'form-select-option',
-                                        }}
+                                        styles={customSelectStyles} // Utilisation des styles personnalisés
                                         isSearchable
                                         value={COUNTRY_OPTIONS.find(option => option.value === field.value)}
                                         onChange={(selectedOption) => field.onChange(selectedOption ? selectedOption.value : '')}
@@ -91,10 +131,7 @@ export default function Calculator() {
                                         inputId="acheteurCode"
                                         options={COUNTRY_OPTIONS}
                                         placeholder="Sélectionnez..."
-                                        classNames={{
-                                            control: () => 'form-input',
-                                            option: () => 'form-select-option',
-                                        }}
+                                        styles={customSelectStyles} // Utilisation des styles personnalisés
                                         isSearchable
                                         value={COUNTRY_OPTIONS.find(option => option.value === field.value)}
                                         onChange={(selectedOption) => field.onChange(selectedOption ? selectedOption.value : '')}
@@ -148,11 +185,11 @@ export default function Calculator() {
                                         min="0"
                                         step="0.01"
                                         placeholder="0.00"
-                                        className="form-input text-right pr-8"
+                                        className="form-input text-right pr-10" // Augmenter le padding-right
                                     />
                                 )}
                             />
-                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-text-light">€</span>
+                            <span className="absolute right-2 top-[calc(50%)] -translate-y-1/2 text-text-light">€</span>
                         </div>
                         {errors.montantHT && <p className="form-error">⚠ {errors.montantHT.message}</p>}
                     </div>

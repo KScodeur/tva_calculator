@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FaCalculator, FaBars, FaTimes } from 'react-icons/fa';
+import ThemeToggle from './ThemeToggle'; // Import du ThemeToggle
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,7 +23,7 @@ export default function Header() {
 
     return (
         <header
-            className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
+            className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-bg/80 dark:bg-bg-darker/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
                 }`}
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -46,8 +47,9 @@ export default function Header() {
                         ))}
                     </nav>
 
-                    {/* CTA & Mobile Menu Button */}
+                    {/* CTA & Mobile Menu Button & Theme Toggle */}
                     <div className="flex items-center gap-4">
+                        <ThemeToggle /> {/* Ajout du ThemeToggle ici */}
                         <a href="#calculator" className="hidden sm:inline-flex btn btn-primary">
                             Calculer la TVA
                         </a>
@@ -64,7 +66,7 @@ export default function Header() {
 
             {/* Mobile Menu */}
             {isMenuOpen && (
-                <div className="md:hidden bg-white border-t border-border">
+                <div className="md:hidden bg-bg dark:bg-bg-darker border-t border-border"> {/* Ajustement du fond pour le mode sombre */}
                     <nav className="flex flex-col p-4">
                         {navLinks.map((link) => (
                             <a
