@@ -1,4 +1,4 @@
-import { FaBolt, FaCheckCircle, FaChartLine, FaGlobeEurope, FaShieldAlt, FaQuestionCircle } from "react-icons/fa";
+import { FaChartLine, FaGlobeEurope, FaShieldAlt } from "react-icons/fa";
 import Calculator from "../components/Calculator";
 import FeatureCard from "../components/FeatureCard";
 import FaqItem from "../components/FaqItem";
@@ -68,7 +68,7 @@ export default function Home() {
                         description="Conçu pour les entrepreneurs, les équipes commerciales et les experts-comptables qui visent l'excellence opérationnelle."
                     />
                     <div className="mt-16 grid gap-8 md:grid-cols-3">
-                        {featureCards.map((feature, index) => (
+                        {featureCards.map((feature) => (
                             <FeatureCard
                                 key={feature.title}
                                 icon={feature.icon}

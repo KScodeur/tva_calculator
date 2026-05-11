@@ -1,10 +1,10 @@
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import { useState } from "react";
-import { FaUser, FaBuilding, FaCalculator, FaRedo } from "react-icons/fa";
+import { FaUser, FaBuilding } from "react-icons/fa";
 import { COUNTRY_OPTIONS } from "../data/countries";
 import { calculateTVA } from "../utils/tvaCalculator";
-import type { TvaInput, BuyerType } from "../utils/tvaCalculator";
+import type { TvaInput, BuyerType, TvaResult } from "../utils/tvaCalculator";
 import ResultCard from "./ResultCard";
 
 interface FormData {
@@ -58,7 +58,7 @@ const customSelectStyles = {
 };
 
 export default function Calculator() {
-    const [result, setResult] = useState(null);
+    const [result, setResult] = useState<TvaResult | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
         defaultValues: {
