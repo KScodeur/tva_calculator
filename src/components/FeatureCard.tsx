@@ -8,7 +8,7 @@ interface FeatureCardProps {
 
 export default function FeatureCard({ icon, title, description }: FeatureCardProps) {
     return (
-        <div className="card p-8 text-center items-center flex flex-col">
+        <div className="card p-8 text-center items-center flex flex-col fade-in-up">
             <div className="flex items-center justify-center h-16 w-16 rounded-full bg-accent-bg mb-6">
                 {icon}
             </div>

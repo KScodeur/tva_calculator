@@ -14,10 +14,10 @@ export default function Header() {
     }, []);
 
     const navLinks = [
-        { href: '#hero', text: 'Accueil' },
-        { href: '#features', text: 'Fonctionnalités' },
-        { href: '#calculator', text: 'Calculateur' },
-        { href: '#faq', text: 'FAQ' },
+        { href: '#hero', text: 'Découvrir' },
+        { href: '#features', text: 'Avantages' },
+        { href: '#calculator', text: 'Estimer ma TVA' },
+        { href: '#faq', text: 'Questions Fréquentes' },
     ];
 
     return (

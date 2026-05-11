@@ -2,9 +2,9 @@ import { FaCalculator } from 'react-icons/fa';
 
 export default function Footer() {
     const navLinks = [
-        { href: '#features', text: 'Fonctionnalités' },
-        { href: '#calculator', text: 'Calculateur' },
-        { href: '#faq', text: 'FAQ' },
+        { href: '#features', text: 'Avantages' },
+        { href: '#calculator', text: 'Estimer ma TVA' },
+        { href: '#faq', text: 'Questions Fréquentes' },
     ];
 
     return (

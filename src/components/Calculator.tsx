@@ -33,7 +33,7 @@ export default function Calculator() {
             vendeurCode: data.vendeurCode,
             acheteurCode: data.acheteurCode,
             buyerType: data.buyerType,
-            montantHT: parseFloat(data.montantHT),
+            montantHT: parseFloat(data.montantHT) || 0,
         };
         const calculResult = calculateTVA(input);
         setResult(calculResult);
@@ -72,6 +72,8 @@ export default function Calculator() {
                                             option: () => 'form-select-option',
                                         }}
                                         isSearchable
+                                        value={COUNTRY_OPTIONS.find(option => option.value === field.value)}
+                                        onChange={(selectedOption) => field.onChange(selectedOption ? selectedOption.value : '')}
                                     />
                                 )}
                             />
@@ -94,6 +96,8 @@ export default function Calculator() {
                                             option: () => 'form-select-option',
                                         }}
                                         isSearchable
+                                        value={COUNTRY_OPTIONS.find(option => option.value === field.value)}
+                                        onChange={(selectedOption) => field.onChange(selectedOption ? selectedOption.value : '')}
                                     />
                                 )}
                             />

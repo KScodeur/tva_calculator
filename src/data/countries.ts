@@ -240,8 +240,7 @@ export const COUNTRIES_LIST = Object.values(COUNTRIES).sort((a, b) =>
 );
 
 // Options formatées pour react-select
-export const COUNTRY_OPTIONS = COUNTRIES_LIST.map((c) => ({
-    value: c.code,
-    label: `${c.emoji} ${c.nom}`,
-    data: c,
+export const COUNTRY_OPTIONS = Object.values(COUNTRIES).map((country) => ({
+    value: country.code,
+    label: `${country.emoji} ${country.nom}`,
 }));

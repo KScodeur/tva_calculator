@@ -13,6 +13,7 @@ export interface TvaResult {
     tauxTva: number; // en %
     montantTva: number; // en €
     montantTTC: number; // en €
+    montantHT: number; // en € - Ajouté pour l'affichage
     regle: string; // identifiant règle appliquée
     message: string; // texte explicatif
     showOSSWarning: boolean; // afficher avertissement OSS
@@ -39,6 +40,7 @@ export function calculateTVA(input: TvaInput): TvaResult {
             tauxTva: 0,
             montantTva: 0,
             montantTTC: montantHT,
+            montantHT: montantHT, // Ajouté
             regle: "erreur",
             message: "Erreur : Pays invalide",
             showOSSWarning: false,
@@ -52,6 +54,7 @@ export function calculateTVA(input: TvaInput): TvaResult {
             tauxTva: 0,
             montantTva: 0,
             montantTTC: montantHT,
+            montantHT: montantHT, // Ajouté
             regle: "regle5",
             message:
                 "Le Royaume-Uni étant hors UE, aucune TVA n'est applicable. Le client doit déclarer lui-même cette acquisition.",
@@ -70,6 +73,7 @@ export function calculateTVA(input: TvaInput): TvaResult {
             tauxTva,
             montantTva,
             montantTTC,
+            montantHT: montantHT, // Ajouté
             regle: "regle1",
             message: `Transaction intérieure au même pays. TVA ${tauxTva}% appliquée (taux standard du pays).`,
             showOSSWarning: false,
@@ -87,6 +91,7 @@ export function calculateTVA(input: TvaInput): TvaResult {
             tauxTva,
             montantTva,
             montantTTC,
+            montantHT: montantHT, // Ajouté
             regle: "regle2",
             message: `Vente B2C vers ${acheteur.nom}. TVA ${tauxTva}% appliquée (taux du pays acheteur).`,
             showOSSWarning: false,
@@ -100,6 +105,7 @@ export function calculateTVA(input: TvaInput): TvaResult {
         tauxTva: 0,
         montantTva: 0,
         montantTTC: montantHT,
+        montantHT: montantHT, // Ajouté
         regle: "regle4",
         message: `Vente B2B intracommunautaire vers ${acheteur.nom}. Exonération de TVA (client peut la récupérer). Pensez à vous enregistrer au régime OSS de l'UE si vous dépassez ${acheteur.seuil_vente_distance}€/an de ventes B2C.`,
         showOSSWarning: true,

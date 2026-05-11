@@ -41,19 +41,19 @@ export default function Home() {
     return (
         <main>
             {/* Hero Section */}
-            <section id="hero" className="relative overflow-hidden py-24 md:py-40 text-center">
+            <section id="hero" className="relative overflow-hidden py-24 md:py-40 text-center bg-gradient-to-br from-bg to-bg-light">
                 <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <div className="fade-in-up">
                         <p className="section-eyebrow mb-4">LA SOLUTION POUR LA TVA EUROPÉENNE</p>
-                        <h1 className="mb-6">
+                        <h1 className="text-4xl md:text-5xl font-extrabold text-text-h leading-tight mb-6">
                             Maîtrisez la TVA pour vos ventes en Europe
                         </h1>
-                        <p className="section-description mb-10">
+                        <p className="text-lg text-text-light mb-10 max-w-2xl mx-auto">
                             Calculez en temps réel la TVA applicable, identifiez les régimes B2B/B2C et assurez la conformité fiscale de vos transactions intracommunautaires.
                         </p>
                         <div className="flex justify-center gap-4">
-                            <a href="#calculator" className="btn btn-primary">Lancer le calculateur</a>
-                            <a href="#features" className="btn btn-secondary">Découvrir les fonctionnalités</a>
+                            <a href="#calculator" className="btn btn-primary btn-lg">Lancer le calculateur</a>
+                            <a href="#features" className="btn btn-secondary btn-lg">Découvrir les avantages</a>
                         </div>
                     </div>
                 </div>
@@ -63,12 +63,12 @@ export default function Home() {
             <section id="features" className="py-20 md:py-28 bg-bg-light">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="Fonctionnalités"
+                        eyebrow="Avantages Clés"
                         title="Un outil puissant pour une conformité sereine"
                         description="Conçu pour les entrepreneurs, les équipes commerciales et les experts-comptables qui visent l'excellence opérationnelle."
                     />
                     <div className="mt-16 grid gap-8 md:grid-cols-3">
-                        {featureCards.map((feature) => (
+                        {featureCards.map((feature, index) => (
                             <FeatureCard
                                 key={feature.title}
                                 icon={feature.icon}
@@ -81,7 +81,7 @@ export default function Home() {
             </section>
 
             {/* Calculator Section */}
-            <section id="calculator" className="py-20 md:py-28">
+            <section id="calculator" className="py-20 md:py-28 bg-bg">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Calculator />
                 </div>
@@ -91,9 +91,9 @@ export default function Home() {
             <section id="faq" className="py-20 md:py-28 bg-bg-light">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="FAQ"
-                        title="Questions fréquentes"
-                        description="Réponses claires et concises pour vous aider à mieux comprendre les enjeux de la TVA intracommunautaire."
+                        eyebrow="Des Questions ?"
+                        title="Réponses claires et concises"
+                        description="Pour vous aider à mieux comprendre les enjeux de la TVA intracommunautaire."
                     />
                     <div className="mt-16 space-y-4">
                         {faqs.map((faq) => (
@@ -104,13 +104,13 @@ export default function Home() {
             </section>
 
             {/* CTA Section */}
-            <section className="py-20 md:py-28">
+            <section className="py-20 md:py-28 bg-bg-light">
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="section-title mb-6">Prêt à simplifier votre gestion de la TVA ?</h2>
                     <p className="section-description mb-8">
                         Utilisez notre calculateur dès maintenant et prenez des décisions éclairées pour vos ventes en Europe.
                     </p>
-                    <a href="#calculator" className="btn btn-primary">
+                    <a href="#calculator" className="btn btn-primary btn-lg">
                         Commencer gratuitement
                     </a>
                 </div>
