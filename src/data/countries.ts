@@ -1,0 +1,247 @@
+export interface Country {
+    code: string;
+    nom: string;
+    emoji: string; // drapeau emoji
+    taux_tva: number; // taux standard en %
+    seuil_vente_distance: number; // seuil OSS en €
+    isEU: boolean; // membre UE ou non
+}
+
+export const COUNTRIES: Record<string, Country> = {
+    AT: {
+        code: "AT",
+        nom: "Autriche",
+        emoji: "🇦🇹",
+        taux_tva: 20,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    BE: {
+        code: "BE",
+        nom: "Belgique",
+        emoji: "🇧🇪",
+        taux_tva: 21,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    BG: {
+        code: "BG",
+        nom: "Bulgarie",
+        emoji: "🇧🇬",
+        taux_tva: 20,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    CY: {
+        code: "CY",
+        nom: "Chypre",
+        emoji: "🇨🇾",
+        taux_tva: 19,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    CZ: {
+        code: "CZ",
+        nom: "Tchéquie",
+        emoji: "🇨🇿",
+        taux_tva: 21,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    DE: {
+        code: "DE",
+        nom: "Allemagne",
+        emoji: "🇩🇪",
+        taux_tva: 19,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    DK: {
+        code: "DK",
+        nom: "Danemark",
+        emoji: "🇩🇰",
+        taux_tva: 25,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    EE: {
+        code: "EE",
+        nom: "Estonie",
+        emoji: "🇪🇪",
+        taux_tva: 22,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    ES: {
+        code: "ES",
+        nom: "Espagne",
+        emoji: "🇪🇸",
+        taux_tva: 21,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    FI: {
+        code: "FI",
+        nom: "Finlande",
+        emoji: "🇫🇮",
+        taux_tva: 25.5,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    FR: {
+        code: "FR",
+        nom: "France",
+        emoji: "🇫🇷",
+        taux_tva: 20,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    GR: {
+        code: "GR",
+        nom: "Grèce",
+        emoji: "🇬🇷",
+        taux_tva: 24,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    HR: {
+        code: "HR",
+        nom: "Croatie",
+        emoji: "🇭🇷",
+        taux_tva: 25,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    HU: {
+        code: "HU",
+        nom: "Hongrie",
+        emoji: "🇭🇺",
+        taux_tva: 27,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    IE: {
+        code: "IE",
+        nom: "Irlande",
+        emoji: "🇮🇪",
+        taux_tva: 23,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    IT: {
+        code: "IT",
+        nom: "Italie",
+        emoji: "🇮🇹",
+        taux_tva: 22,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    LT: {
+        code: "LT",
+        nom: "Lituanie",
+        emoji: "🇱🇹",
+        taux_tva: 21,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    LU: {
+        code: "LU",
+        nom: "Luxembourg",
+        emoji: "🇱🇺",
+        taux_tva: 17,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    LV: {
+        code: "LV",
+        nom: "Lettonie",
+        emoji: "🇱🇻",
+        taux_tva: 21,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    MT: {
+        code: "MT",
+        nom: "Malte",
+        emoji: "🇲🇹",
+        taux_tva: 18,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    NL: {
+        code: "NL",
+        nom: "Pays-Bas",
+        emoji: "🇳🇱",
+        taux_tva: 21,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    PL: {
+        code: "PL",
+        nom: "Pologne",
+        emoji: "🇵🇱",
+        taux_tva: 23,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    PT: {
+        code: "PT",
+        nom: "Portugal",
+        emoji: "🇵🇹",
+        taux_tva: 23,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    RO: {
+        code: "RO",
+        nom: "Roumanie",
+        emoji: "🇷🇴",
+        taux_tva: 19,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    SE: {
+        code: "SE",
+        nom: "Suède",
+        emoji: "🇸🇪",
+        taux_tva: 25,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    SI: {
+        code: "SI",
+        nom: "Slovénie",
+        emoji: "🇸🇮",
+        taux_tva: 22,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    SK: {
+        code: "SK",
+        nom: "Slovaquie",
+        emoji: "🇸🇰",
+        taux_tva: 23,
+        seuil_vente_distance: 10000,
+        isEU: true,
+    },
+    GB: {
+        code: "GB",
+        nom: "Royaume-Uni",
+        emoji: "🇬🇧",
+        taux_tva: 0,
+        seuil_vente_distance: 0,
+        isEU: false,
+    },
+};
+
+// Liste triée alphabétiquement pour les selects
+export const COUNTRIES_LIST = Object.values(COUNTRIES).sort((a, b) =>
+    a.nom.localeCompare(b.nom)
+);
+
+// Options formatées pour react-select
+export const COUNTRY_OPTIONS = COUNTRIES_LIST.map((c) => ({
+    value: c.code,
+    label: `${c.emoji} ${c.nom}`,
+    data: c,
+}));
