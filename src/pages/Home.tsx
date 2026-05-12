@@ -53,7 +53,7 @@ export default function Home() {
                         <p className="text-lg text-text-light mb-10 ">
                             {t('hero_description')}
                         </p>
-                        <div className="flex flex-col sm:flex-row justify-center gap-4 mt-4">
+                        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-4">
                             <a href="#calculator" className="btn btn-primary w-full sm:w-auto max-w-xs text-center">{t('hero_cta_calculator')}</a>
                             <a href="#features" className="btn btn-secondary w-full sm:w-auto max-w-xs text-center">{t('hero_cta_features')}</a>
                         </div>
