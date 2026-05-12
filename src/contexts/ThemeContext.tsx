@@ -28,7 +28,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
         return 'dark';
       }
     }
-    return 'light'; // Thème par défaut
+    return 'dark'; // Thème par défaut
   });
 
   useEffect(() => {
