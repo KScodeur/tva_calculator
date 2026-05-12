@@ -3,57 +3,59 @@ import Calculator from "../components/Calculator";
 import FeatureCard from "../components/FeatureCard";
 import FaqItem from "../components/FaqItem";
 import SectionHeading from "../components/SectionHeading";
+import { useTranslation } from 'react-i18next';
 
 const featureCards = [
     {
         icon: <FaGlobeEurope size={24} className="text-accent" />,
-        title: "Couverture Complète UE + UK",
-        description: "Règles TVA intra-UE, seuils OSS et spécificités du Royaume-Uni pris en charge pour une conformité maximale.",
+        titleKey: "feature_coverage_title",
+        descriptionKey: "feature_coverage_description",
     },
     {
         icon: <FaShieldAlt size={24} className="text-accent" />,
-        title: "Conformité Simplifiée",
-        description: "Diagnostic B2C/B2B clair et suivi OSS pour des décisions de facturation fiables et rapides.",
+        titleKey: "feature_compliance_title",
+        descriptionKey: "feature_compliance_description",
     },
     {
         icon: <FaChartLine size={24} className="text-accent" />,
-        title: "Calculs Instantanés",
-        description: "Entrez le montant, sélectionnez les pays et obtenez immédiatement le montant TVA, TTC et le régime applicable.",
+        titleKey: "feature_calculations_title",
+        descriptionKey: "feature_calculations_description",
     },
 ];
 
 const faqs = [
     {
-        question: "Cet outil est-il fiable pour ma facturation ?",
-        answer: "TVA Pro est un outil d'estimation puissant basé sur les règles actuelles. Il ne remplace pas la validation par un expert-comptable mais constitue une aide à la décision fiable.",
+        questionKey: "faq_reliability_question",
+        answerKey: "faq_reliability_answer",
     },
     {
-        question: "Qu'est-ce que le guichet unique de TVA (OSS) ?",
-        answer: "L'OSS simplifie la déclaration de TVA pour les ventes B2C à distance dans l'UE. L'outil vous alerte lorsque le seuil de 10 000 € est potentiellement concerné.",
+        questionKey: "faq_oss_question",
+        answerKey: "faq_oss_answer",
     },
     {
-        question: "Pourquoi la TVA est-elle parfois à 0% ?",
-        answer: "Dans les ventes B2B intracommunautaires avec un numéro de TVA valide, l'opération est souvent exonérée de TVA (autoliquidation).",
+        questionKey: "faq_zero_vat_question",
+        answerKey: "faq_zero_vat_answer",
     },
 ];
 
 export default function Home() {
+    const { t } = useTranslation();
     return (
         <main>
             {/* Hero Section */}
             <section id="hero" className="relative overflow-hidden py-24 md:py-40 text-center bg-gradient-to-br from-bg to-bg-light">
                 <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <div className="fade-in-up">
-                        <p className="section-eyebrow mb-4">LA SOLUTION POUR LA TVA EUROPÉENNE</p>
+                        <p className="section-eyebrow mb-4">{t('hero_eyebrow')}</p>
                         <h1 className="text-4xl md:text-5xl font-extrabold text-text-h leading-tight mb-6">
-                            Maîtrisez la TVA pour vos ventes en Europe
+                            {t('hero_title')}
                         </h1>
                         <p className="text-lg text-text-light mb-10 max-w-2xl mx-auto">
-                            Calculez en temps réel la TVA applicable, identifiez les régimes B2B/B2C et assurez la conformité fiscale de vos transactions intracommunautaires.
+                            {t('hero_description')}
                         </p>
-                        <div className="flex justify-center gap-4">
-                            <a href="#calculator" className="btn btn-primary btn-lg">Lancer le calculateur</a>
-                            <a href="#features" className="btn btn-secondary btn-lg">Découvrir les avantages</a>
+                        <div className="flex justify-center gap-4 mt-4">
+                            <a href="#calculator" className="btn btn-primary btn-lg">{t('hero_cta_calculator')}</a>
+                            <a href="#features" className="btn btn-secondary btn-lg">{t('hero_cta_features')}</a>
                         </div>
                     </div>
                 </div>
@@ -63,17 +65,17 @@ export default function Home() {
             <section id="features" className="py-20 md:py-28 bg-bg-light">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="Avantages Clés"
-                        title="Un outil puissant pour une conformité sereine"
-                        description="Conçu pour les entrepreneurs, les équipes commerciales et les experts-comptables qui visent l'excellence opérationnelle."
+                        eyebrow={t('features_eyebrow')}
+                        title={t('features_title')}
+                        description={t('features_description')}
                     />
                     <div className="mt-16 grid gap-8 md:grid-cols-3">
                         {featureCards.map((feature) => (
                             <FeatureCard
-                                key={feature.title}
+                                key={feature.titleKey}
                                 icon={feature.icon}
-                                title={feature.title}
-                                description={feature.description}
+                                title={t(feature.titleKey)}
+                                description={t(feature.descriptionKey)}
                             />
                         ))}
                     </div>
@@ -91,13 +93,13 @@ export default function Home() {
             <section id="faq" className="py-20 md:py-28 bg-bg-light">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="Des Questions ?"
-                        title="Réponses claires et concises"
-                        description="Pour vous aider à mieux comprendre les enjeux de la TVA intracommunautaire."
+                        eyebrow={t('faq_eyebrow')}
+                        title={t('faq_title')}
+                        description={t('faq_description')}
                     />
                     <div className="mt-16 space-y-4">
                         {faqs.map((faq) => (
-                            <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />
+                            <FaqItem key={faq.questionKey} question={t(faq.questionKey)} answer={t(faq.answerKey)} />
                         ))}
                     </div>
                 </div>
@@ -106,12 +108,12 @@ export default function Home() {
             {/* CTA Section */}
             <section className="py-20 md:py-28 bg-bg-light">
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-                    <h2 className="section-title mb-6">Prêt à simplifier votre gestion de la TVA ?</h2>
+                    <h2 className="section-title mb-6">{t('cta_title')}</h2>
                     <p className="section-description mb-8">
-                        Utilisez notre calculateur dès maintenant et prenez des décisions éclairées pour vos ventes en Europe.
+                        {t('cta_description')}
                     </p>
-                    <a href="#calculator" className="btn btn-primary btn-lg">
-                        Commencer gratuitement
+                    <a href="#calculator" className="btn btn-primary btn-lg mt-4">
+                        {t('cta_button')}
                     </a>
                 </div>
             </section>

@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { FaCalculator, FaBars, FaTimes } from 'react-icons/fa';
 import ThemeToggle from './ThemeToggle'; // Import du ThemeToggle
+import LanguageSwitcher from './LanguageSwitcher';
+import { useTranslation } from 'react-i18next';
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const { t } = useTranslation();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -15,10 +18,10 @@ export default function Header() {
     }, []);
 
     const navLinks = [
-        { href: '#hero', text: 'Découvrir' },
-        { href: '#features', text: 'Avantages' },
-        { href: '#calculator', text: 'Estimer ma TVA' },
-        { href: '#faq', text: 'Questions Fréquentes' },
+        { href: '#hero', text: t('discover') },
+        { href: '#features', text: t('advantages') },
+        { href: '#calculator', text: t('estimate_vat') },
+        { href: '#faq', text: t('faq') },
     ];
 
     return (
@@ -47,11 +50,12 @@ export default function Header() {
                         ))}
                     </nav>
 
-                    {/* CTA & Mobile Menu Button & Theme Toggle */}
+                    {/* CTA & Mobile Menu Button & Theme Toggle & Language Switcher */}
                     <div className="flex items-center gap-4">
+                        <LanguageSwitcher /> {/* Ajout du LanguageSwitcher ici */}
                         <ThemeToggle /> {/* Ajout du ThemeToggle ici */}
                         <a href="#calculator" className="hidden sm:inline-flex btn btn-primary">
-                            Calculer la TVA
+                            {t('calculate_tva')}
                         </a>
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -79,7 +83,7 @@ export default function Header() {
                             </a>
                         ))}
                         <a href="#calculator" className="mt-4 btn btn-primary w-full" onClick={() => setIsMenuOpen(false)}>
-                            Calculer la TVA
+                            {t('calculate_tva')}
                         </a>
                     </nav>
                 </div>

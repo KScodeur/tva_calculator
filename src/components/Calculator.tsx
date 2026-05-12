@@ -6,12 +6,13 @@ import { COUNTRY_OPTIONS } from "../data/countries";
 import { calculateTVA } from "../utils/tvaCalculator";
 import type { TvaInput, BuyerType, TvaResult } from "../utils/tvaCalculator";
 import ResultCard from "./ResultCard";
+import { useTranslation } from "react-i18next";
 
 interface FormData {
-    vendeurCode: string;
-    acheteurCode: string;
+    sellerCode: string;
+    buyerCode: string;
     buyerType: BuyerType;
-    montantHT: string;
+    amount: string;
 }
 
 // Styles personnalisés pour react-select afin de gérer le mode sombre
@@ -58,14 +59,15 @@ const customSelectStyles = {
 };
 
 export default function Calculator() {
+    const { t } = useTranslation();
     const [result, setResult] = useState<TvaResult | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
         defaultValues: {
-            vendeurCode: "",
-            acheteurCode: "",
+            sellerCode: "",
+            buyerCode: "",
             buyerType: "particulier",
-            montantHT: "",
+            amount: "",
         },
     });
 
@@ -73,10 +75,10 @@ export default function Calculator() {
         setIsLoading(true);
         await new Promise((resolve) => setTimeout(resolve, 300));
         const input: TvaInput = {
-            vendeurCode: data.vendeurCode,
-            acheteurCode: data.acheteurCode,
+            sellerCode: data.sellerCode,
+            buyerCode: data.buyerCode,
             buyerType: data.buyerType,
-            montantHT: parseFloat(data.montantHT) || 0,
+            amount: parseFloat(data.amount) || 0,
         };
         const calculResult = calculateTVA(input);
         setResult(calculResult);
@@ -93,23 +95,25 @@ export default function Calculator() {
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="card p-8 md:p-12">
                     <div className="text-center mb-10">
-                        <h2 className="section-title">Paramètres de la transaction</h2>
-                        <p className="section-description">Entrez les informations pour obtenir un calcul précis.</p>
+                        <h2 className="section-title">{t('parameters')}</h2>
+                        <p className="section-description">{t('parameters_description')}</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <label className="form-label" htmlFor="vendeurCode">Pays du vendeur</label>
+                            <label htmlFor="sellerCountry" className="block text-text-h text-sm font-bold mb-2">
+                                {t('seller_country')}
+                            </label>
                             <Controller
-                                name="vendeurCode"
+                                name="sellerCode"
                                 control={control}
-                                rules={{ required: "Veuillez sélectionner un pays" }}
+                                rules={{ required: t('select_country_required') }}
                                 render={({ field }) => (
                                     <Select
                                         {...field}
-                                        inputId="vendeurCode"
+                                        inputId="sellerCode"
                                         options={COUNTRY_OPTIONS}
-                                        placeholder="Sélectionnez..."
+                                        placeholder={t('select_placeholder')}
                                         styles={customSelectStyles} // Utilisation des styles personnalisés
                                         isSearchable
                                         value={COUNTRY_OPTIONS.find(option => option.value === field.value)}
@@ -117,20 +121,22 @@ export default function Calculator() {
                                     />
                                 )}
                             />
-                            {errors.vendeurCode && <p className="form-error">⚠ {errors.vendeurCode.message}</p>}
+                            {errors.sellerCode && <p className="form-error">⚠ {errors.sellerCode.message}</p>}
                         </div>
                         <div>
-                            <label className="form-label" htmlFor="acheteurCode">Pays de l'acheteur</label>
+                            <label htmlFor="buyerCode" className="block text-text-h text-sm font-bold mb-2">
+                                {t('buyer_country')}
+                            </label>
                             <Controller
-                                name="acheteurCode"
+                                name="buyerCode"
                                 control={control}
-                                rules={{ required: "Veuillez sélectionner un pays" }}
+                                rules={{ required: t('select_country_required') }}
                                 render={({ field }) => (
                                     <Select
                                         {...field}
                                         inputId="acheteurCode"
                                         options={COUNTRY_OPTIONS}
-                                        placeholder="Sélectionnez..."
+                                        placeholder={t('select_placeholder')}
                                         styles={customSelectStyles} // Utilisation des styles personnalisés
                                         isSearchable
                                         value={COUNTRY_OPTIONS.find(option => option.value === field.value)}
@@ -138,12 +144,14 @@ export default function Calculator() {
                                     />
                                 )}
                             />
-                            {errors.acheteurCode && <p className="form-error">⚠ {errors.acheteurCode.message}</p>}
+                            {errors.buyerCode && <p className="form-error">⚠ {errors.buyerCode.message}</p>}
                         </div>
                     </div>
 
                     <div className="mb-6">
-                        <label className="form-label">Type d'acheteur</label>
+                        <label htmlFor="buyerType" className="block text-text-h text-sm font-bold mb-2">
+                            {t('buyer_type')}
+                        </label>
                         <Controller
                             name="buyerType"
                             control={control}
@@ -155,7 +163,7 @@ export default function Calculator() {
                                         className={`form-radio-btn ${field.value === "particulier" ? 'selected' : ''}`}
                                     >
                                         <FaUser />
-                                        <span>Particulier (B2C)</span>
+                                        <span>{t('individual')}</span>
                                     </button>
                                     <button
                                         type="button"
@@ -163,7 +171,7 @@ export default function Calculator() {
                                         className={`form-radio-btn ${field.value === "professionnel" ? 'selected' : ''}`}
                                     >
                                         <FaBuilding />
-                                        <span>Professionnel (B2B)</span>
+                                        <span>{t('professional')}</span>
                                     </button>
                                 </div>
                             )}
@@ -171,27 +179,32 @@ export default function Calculator() {
                     </div>
 
                     <div className="mb-8">
-                        <label className="form-label" htmlFor="montantHT">Montant hors taxes (HT)</label>
+                        <label htmlFor="amount" className="block text-text-h text-sm font-bold mb-2">
+                            {t('amount_ht')}
+                        </label>
                         <div className="relative">
                             <Controller
-                                name="montantHT"
+                                name="amount"
                                 control={control}
-                                rules={{ required: "Veuillez entrer un montant", min: { value: 0, message: "Le montant doit être positif" } }}
+                                rules={{
+                                    required: t('amount_required'),
+                                    min: { value: 0, message: t('amount_positive') }
+                                }}
                                 render={({ field }) => (
                                     <input
                                         {...field}
-                                        id="montantHT"
+                                        id="amount"
                                         type="number"
                                         min="0"
                                         step="0.01"
                                         placeholder="0.00"
-                                        className="form-input text-right pr-10" // Augmenter le padding-right
+                                        className="form-input text-right pr-10"
                                     />
                                 )}
                             />
-                            <span className="absolute right-2 top-[calc(50%)] -translate-y-1/2 text-text-light">€</span>
+                            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-text-light">€</span>
                         </div>
-                        {errors.montantHT && <p className="form-error">⚠ {errors.montantHT.message}</p>}
+                        {errors.amount && <p className="form-error">⚠ {errors.amount.message}</p>}
                     </div>
 
                     <div className="flex flex-col items-center">
@@ -200,14 +213,14 @@ export default function Calculator() {
                             disabled={isLoading}
                             className="btn btn-primary w-full max-w-xs"
                         >
-                            {isLoading ? 'Calcul en cours...' : 'Calculer la TVA'}
+                            {isLoading ? t('calculating') : t('calculate_tva')}
                         </button>
                         <button
                             type="button"
                             onClick={handleReset}
                             className="mt-3 text-sm font-medium text-text-light hover:text-text"
                         >
-                            Réinitialiser
+                            {t('reset')}
                         </button>
                     </div>
                 </div>

@@ -3,10 +3,10 @@ import { COUNTRIES } from "../data/countries";
 export type BuyerType = "particulier" | "professionnel";
 
 export interface TvaInput {
-    vendeurCode: string;
-    acheteurCode: string;
+    sellerCode: string;
+    buyerCode: string;
     buyerType: BuyerType;
-    montantHT: number;
+    amount: number;
 }
 
 export interface TvaResult {
@@ -30,17 +30,17 @@ export interface TvaResult {
  * Règle 5: Vers Royaume-Uni → TVA 0%
  */
 export function calculateTVA(input: TvaInput): TvaResult {
-    const { vendeurCode, acheteurCode, buyerType, montantHT } = input;
+    const { sellerCode, buyerCode, buyerType, amount } = input;
 
-    const vendeur = COUNTRIES[vendeurCode];
-    const acheteur = COUNTRIES[acheteurCode];
+    const vendeur = COUNTRIES[sellerCode];
+    const acheteur = COUNTRIES[buyerCode];
 
     if (!vendeur || !acheteur) {
         return {
             tauxTva: 0,
             montantTva: 0,
-            montantTTC: montantHT,
-            montantHT: montantHT, // Ajouté
+            montantTTC: amount,
+            montantHT: amount, // Ajouté
             regle: "erreur",
             message: "Erreur : Pays invalide",
             showOSSWarning: false,
@@ -49,12 +49,12 @@ export function calculateTVA(input: TvaInput): TvaResult {
     }
 
     // Règle 5: Vers Royaume-Uni → TVA 0%
-    if (acheteurCode === "GB") {
+    if (buyerCode === "GB") {
         return {
             tauxTva: 0,
             montantTva: 0,
-            montantTTC: montantHT,
-            montantHT: montantHT, // Ajouté
+            montantTTC: amount,
+            montantHT: amount, // Ajouté
             regle: "regle5",
             message:
                 "Le Royaume-Uni étant hors UE, aucune TVA n'est applicable. Le client doit déclarer lui-même cette acquisition.",
@@ -64,16 +64,16 @@ export function calculateTVA(input: TvaInput): TvaResult {
     }
 
     // Règle 1: Même pays → TVA du pays vendeur
-    if (vendeurCode === acheteurCode) {
+    if (sellerCode === buyerCode) {
         const tauxTva = vendeur.taux_tva;
-        const montantTva = parseFloat((montantHT * (tauxTva / 100)).toFixed(2));
-        const montantTTC = parseFloat((montantHT + montantTva).toFixed(2));
+        const montantTva = parseFloat((amount * (tauxTva / 100)).toFixed(2));
+        const montantTTC = parseFloat((amount + montantTva).toFixed(2));
 
         return {
             tauxTva,
             montantTva,
             montantTTC,
-            montantHT: montantHT, // Ajouté
+            montantHT: amount, // Ajouté
             regle: "regle1",
             message: `Transaction intérieure au même pays. TVA ${tauxTva}% appliquée (taux standard du pays).`,
             showOSSWarning: false,
@@ -84,14 +84,14 @@ export function calculateTVA(input: TvaInput): TvaResult {
     // Règle 2 & 3: Particulier ou Pro sans numéro TVA → TVA du pays acheteur
     if (buyerType === "particulier") {
         const tauxTva = acheteur.taux_tva;
-        const montantTva = parseFloat((montantHT * (tauxTva / 100)).toFixed(2));
-        const montantTTC = parseFloat((montantHT + montantTva).toFixed(2));
+        const montantTva = parseFloat((amount * (tauxTva / 100)).toFixed(2));
+        const montantTTC = parseFloat((amount + montantTva).toFixed(2));
 
         return {
             tauxTva,
             montantTva,
             montantTTC,
-            montantHT: montantHT, // Ajouté
+            montantHT: amount, // Ajouté
             regle: "regle2",
             message: `Vente B2C vers ${acheteur.nom}. TVA ${tauxTva}% appliquée (taux du pays acheteur).`,
             showOSSWarning: false,
@@ -104,8 +104,8 @@ export function calculateTVA(input: TvaInput): TvaResult {
     return {
         tauxTva: 0,
         montantTva: 0,
-        montantTTC: montantHT,
-        montantHT: montantHT, // Ajouté
+        montantTTC: amount,
+        montantHT: amount, // Ajouté
         regle: "regle4",
         message: `Vente B2B intracommunautaire vers ${acheteur.nom}. Exonération de TVA (client peut la récupérer). Pensez à vous enregistrer au régime OSS de l'UE si vous dépassez ${acheteur.seuil_vente_distance}€/an de ventes B2C.`,
         showOSSWarning: true,

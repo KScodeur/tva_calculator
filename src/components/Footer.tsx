@@ -1,10 +1,12 @@
 import { FaCalculator } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
+    const { t } = useTranslation();
     const navLinks = [
-        { href: '#features', text: 'Avantages' },
-        { href: '#calculator', text: 'Estimer ma TVA' },
-        { href: '#faq', text: 'Questions Fréquentes' },
+        { href: '#features', text: t('advantages') },
+        { href: '#calculator', text: t('estimate_vat') },
+        { href: '#faq', text: t('faq') },
     ];
 
     return (
@@ -20,10 +22,10 @@ export default function Footer() {
                             <span className="text-xl font-bold text-text-h">TVA Pro</span>
                         </a>
                         <p className="text-sm text-text-light">
-                            © {new Date().getFullYear()} TVA Pro. Tous droits réservés.
+                            {t('footer_copyright', { year: new Date().getFullYear() })}
                         </p>
                         <p className="text-xs text-gray-400 mt-2">
-                            Outil indicatif — Non contractuel.
+                            {t('footer_disclaimer')}
                         </p>
                     </div>
 
