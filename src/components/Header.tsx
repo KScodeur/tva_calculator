@@ -32,7 +32,7 @@ export default function Header() {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
                     {/* Logo */}
-                    <a href="#" className="flex items-center gap-2">
+                    <a href="/" className="flex items-center gap-2">
                         <FaCalculator className="text-accent" size={24} />
                         <span className="text-xl font-bold text-text-h">TVA Pro</span>
                     </a>
@@ -51,16 +51,20 @@ export default function Header() {
                     </nav>
 
                     {/* CTA & Mobile Menu Button & Theme Toggle & Language Switcher */}
-                    <div className="flex items-center gap-4">
-                        <LanguageSwitcher /> {/* Ajout du LanguageSwitcher ici */}
-                        <ThemeToggle /> {/* Ajout du ThemeToggle ici */}
-                        <a href="#calculator" className="hidden sm:inline-flex btn btn-primary">
+                    <div className="flex items-center gap-3">
+                        <div className="hidden md:flex">
+                            <LanguageSwitcher />
+                        </div>
+                        <ThemeToggle />
+                        <a href="#calculator" className="hidden lg:inline-flex btn btn-primary">
                             {t('calculate_tva')}
                         </a>
                         <button
+                            type="button"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             className="md:hidden p-2 rounded-md text-text-light hover:bg-accent-light/50 transition-colors"
-                            aria-label="Toggle menu"
+                            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={isMenuOpen}
                         >
                             {isMenuOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
                         </button>
@@ -70,13 +74,17 @@ export default function Header() {
 
             {/* Mobile Menu */}
             {isMenuOpen && (
-                <div className="md:hidden bg-bg dark:bg-bg-darker border-t border-border"> {/* Ajustement du fond pour le mode sombre */}
-                    <nav className="flex flex-col p-4">
+                <div className="md:hidden bg-bg dark:bg-bg-darker border-t border-border shadow-lg"> {/* Ajustement du fond pour le mode sombre */}
+                    <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border">
+                        <LanguageSwitcher />
+                        <ThemeToggle />
+                    </div>
+                    <nav className="flex flex-col p-4 gap-2">
                         {navLinks.map((link) => (
                             <a
                                 key={link.href}
                                 href={link.href}
-                                className="px-4 py-3 rounded-lg text-base font-medium text-text-light hover:text-text-h hover:bg-bg-light transition-colors"
+                                className="px-4 py-3 rounded-lg text-base font-medium text-text-light hover:text-text-h hover:bg-bg-light dark:hover:bg-bg-darker/80 transition-colors"
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 {link.text}

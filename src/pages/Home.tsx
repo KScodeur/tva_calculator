@@ -43,26 +43,26 @@ export default function Home() {
     return (
         <main>
             {/* Hero Section */}
-            <section id="hero" className="relative overflow-hidden py-24 md:py-40 text-center bg-gradient-to-br from-bg to-bg-light">
+            <section id="hero" className="relative overflow-hidden py-16 md:py-20 text-center bg-gradient-to-br from-bg to-bg-light">
                 <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <div className="fade-in-up">
                         <p className="section-eyebrow mb-4">{t('hero_eyebrow')}</p>
                         <h1 className="text-4xl md:text-5xl font-extrabold text-text-h leading-tight mb-6">
                             {t('hero_title')}
                         </h1>
-                        <p className="text-lg text-text-light mb-10 max-w-2xl mx-auto">
+                        <p className="text-lg text-text-light mb-10 ">
                             {t('hero_description')}
                         </p>
-                        <div className="flex justify-center gap-4 mt-4">
-                            <a href="#calculator" className="btn btn-primary btn-lg">{t('hero_cta_calculator')}</a>
-                            <a href="#features" className="btn btn-secondary btn-lg">{t('hero_cta_features')}</a>
+                        <div className="flex flex-col sm:flex-row justify-center gap-4 mt-4">
+                            <a href="#calculator" className="btn btn-primary w-full sm:w-auto max-w-xs text-center">{t('hero_cta_calculator')}</a>
+                            <a href="#features" className="btn btn-secondary w-full sm:w-auto max-w-xs text-center">{t('hero_cta_features')}</a>
                         </div>
                     </div>
                 </div>
             </section>
 
             {/* Features Section */}
-            <section id="features" className="py-20 md:py-28 bg-bg-light">
+            <section id="features" className="py-12 md:py-20 bg-bg-light">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
                         eyebrow={t('features_eyebrow')}
@@ -83,14 +83,14 @@ export default function Home() {
             </section>
 
             {/* Calculator Section */}
-            <section id="calculator" className="py-20 md:py-28 bg-bg">
+            <section id="calculator" className="py-12 md:py-20 bg-bg">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Calculator />
                 </div>
             </section>
 
             {/* FAQ Section */}
-            <section id="faq" className="py-20 md:py-28 bg-bg-light">
+            <section id="faq" className="py-12 md:py-20 bg-bg-light">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
                         eyebrow={t('faq_eyebrow')}
@@ -106,13 +106,13 @@ export default function Home() {
             </section>
 
             {/* CTA Section */}
-            <section className="py-20 md:py-28 bg-bg-light">
+            <section className="py-12 md:py-20 bg-bg-light">
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="section-title mb-6">{t('cta_title')}</h2>
                     <p className="section-description mb-8">
                         {t('cta_description')}
                     </p>
-                    <a href="#calculator" className="btn btn-primary btn-lg mt-4">
+                    <a href="#calculator" className="btn btn-primary mt-4">
                         {t('cta_button')}
                     </a>
                 </div>

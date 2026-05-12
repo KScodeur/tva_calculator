@@ -156,13 +156,13 @@ export default function Calculator() {
                             name="buyerType"
                             control={control}
                             render={({ field }) => (
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <button
                                         type="button"
                                         onClick={() => field.onChange("particulier")}
                                         className={`form-radio-btn ${field.value === "particulier" ? 'selected' : ''}`}
                                     >
-                                        <FaUser />
+                                        <FaUser className="w-5 h-5 text-text-light" />
                                         <span>{t('individual')}</span>
                                     </button>
                                     <button
@@ -170,7 +170,7 @@ export default function Calculator() {
                                         onClick={() => field.onChange("professionnel")}
                                         className={`form-radio-btn ${field.value === "professionnel" ? 'selected' : ''}`}
                                     >
-                                        <FaBuilding />
+                                        <FaBuilding className="w-5 h-5 text-text-light" />
                                         <span>{t('professional')}</span>
                                     </button>
                                 </div>
