@@ -7,6 +7,7 @@ export interface TvaInput {
     buyerCode: string;
     buyerType: BuyerType;
     amount: number;
+    buyerVatNumber?: string; // Ajouté pour distinguer les professionnels avec/sans numéro de TVA
 }
 
 export interface TvaResult {
@@ -82,7 +83,7 @@ export function calculateTVA(input: TvaInput): TvaResult {
     }
 
     // Règle 2 & 3: Particulier ou Pro sans numéro TVA → TVA du pays acheteur
-    if (buyerType === "particulier") {
+    if (buyerType === "particulier" || (buyerType === "professionnel" && !input.buyerVatNumber)) {
         const tauxTva = acheteur.taux_tva;
         const montantTva = parseFloat((amount * (tauxTva / 100)).toFixed(2));
         const montantTTC = parseFloat((amount + montantTva).toFixed(2));
@@ -92,15 +93,17 @@ export function calculateTVA(input: TvaInput): TvaResult {
             montantTva,
             montantTTC,
             montantHT: amount, // Ajouté
-            regle: "regle2",
-            message: `Vente B2C vers ${acheteur.nom}. TVA ${tauxTva}% appliquée (taux du pays acheteur).`,
+            regle: buyerType === "particulier" ? "regle2" : "regle3", // Différencier la règle pour le message
+            message: buyerType === "particulier"
+                ? `Vente B2C vers ${acheteur.nom}. TVA ${tauxTva}% appliquée (taux du pays acheteur).`
+                : `Vente B2B vers ${acheteur.nom} (sans numéro de TVA). TVA ${tauxTva}% appliquée (taux du pays acheteur).`,
             showOSSWarning: false,
             isZeroRate: false,
         };
     }
 
     // Règle 4: Pro avec numéro TVA → TVA 0% + OSS
-    // (buyerType === "professionnel")
+    // (buyerType === "professionnel" et input.buyerVatNumber est présent)
     return {
         tauxTva: 0,
         montantTva: 0,
